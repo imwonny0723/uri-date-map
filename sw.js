@@ -1,5 +1,5 @@
 /* 한 번 연 뒤에는 저장해 둔 화면으로 바로 연다. 새 버전은 뒤에서 받아 두었다가 다음에 연다 */
-const V='date-8022379a4adc',B=new URL('./',location).pathname,F=["", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "scenes.js", "places.json", "gaz.json", "geo.json", "courses.json"].map(x=>B+x);
+const V='date-295fee7ade26',B=new URL('./',location).pathname,F=["", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "scenes.js", "places.json", "gaz.json", "geo.json", "courses.json"].map(x=>B+x);
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x.startsWith('date-')).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET')return;
